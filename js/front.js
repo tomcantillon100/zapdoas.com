@@ -68,7 +68,7 @@ horn.addEventListener('click', () => {
 boot();
 
 async function boot() {
-  const canvas = $('#sky'), view = $('.view'), box = $('.storm');
+  const canvas = $('#sky'), view = $('.view');
   try {
     const { Storm } = await import('./storm.js');
     storm = new Storm(canvas, VALUES.map((v) => v / BEST), { calm });
@@ -78,14 +78,14 @@ async function boot() {
   }
   let quality = 2, seen = true, last = 0, slow = 0, n = 0;
   const layout = () => {
-    const w = box.clientWidth, h = box.clientHeight, a = box.getBoundingClientRect(), v = view.getBoundingClientRect();
-    storm.resize(w, h, Math.min(devicePixelRatio || 1, quality), { x: v.left - a.left, y: v.top - a.top, w: v.width, h: v.height });
+    const w = view.clientWidth, h = view.clientHeight;
+    storm.resize(w, h, Math.min(devicePixelRatio || 1, quality), { x: 0, y: 0, w, h });
   };
   layout(); storm.update(0.5); storm.render(); document.documentElement.classList.add('live');
   storm.onStrike = (i) => { setTimeout(() => charge(i), calm ? 0 : 70); Thunder.play(0.8 + Math.random() * 0.3); };
 
-  let wide = innerWidth; addEventListener('resize', () => { if (innerWidth === wide && box.clientHeight === storm.H) return; wide = innerWidth; layout(); if (calm) still(); });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; last = 0; }).observe(box);
+  let wide = innerWidth; addEventListener('resize', () => { if (innerWidth === wide && view.clientHeight === storm.H) return; wide = innerWidth; layout(); if (calm) still(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; last = 0; }).observe(view);
 
   // Tap to strike, drag sideways to look round the letters.
   let from = null;

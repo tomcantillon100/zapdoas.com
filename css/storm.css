@@ -29,7 +29,7 @@ a { color: inherit; }
 #sky { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; }
 .live #sky { opacity: 1; }
 .storm h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.view { flex: 1; min-height: 300px; position: relative; cursor: pointer; touch-action: pan-y; }
+.view { flex: 1; min-height: 300px; position: relative; overflow: clip; cursor: pointer; touch-action: pan-y; }
 .panel { position: relative; background: var(--black); }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #3d3856; border-block: 1px solid #3d3856; }
 .stats button { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; padding: 13px 11px 11px 12px; background: var(--black); color: var(--white); text-align: left; font-weight: 560; font-size: 1rem; line-height: 1.2; position: relative; }
