@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Micro:bit rep counter</title>
+  <meta name="description" content="Harry and I trained a micro:bit to recognise your exercise and count the reps. Watch it work, then count your own with your phone.">
+  <meta name="theme-color" content="#3f78a8">
+  <link rel="icon" href="../img/icon-reps.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://zapdoas.com/rep-counter/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zapdoas.com/rep-counter/">
+  <meta property="og:title" content="Micro:bit rep counter">
+  <meta property="og:description" content="Harry and I trained a micro:bit to recognise your exercise and count the reps.">
+  <meta property="og:image" content="https://zapdoas.com/img/share-reps.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/site.css">
+  <script type="module" src="../js/main.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#investigation">Skip to the write-up</a>
+
+<!-- The 3D athlete is drawn here, behind the page. -->
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<main>
+
+  <!-- ============ OPENING ============ -->
+  <section class="scene hero" id="top" data-view="hero">
+    <nav class="jump" aria-label="Sections">
+      <a href="#investigation">Investigation</a>
+      <a href="#plan">Plan and design</a>
+      <a href="#creation">Creation</a>
+      <a href="#try">Count your own</a>
+      <a href="#evaluation">Evaluation</a>
+    </nav>
+    <div class="intro">
+      <h1 class="title" aria-label="Micro:bit rep counter"><span class="line one" aria-hidden="true">Micro:bit</span><span class="line two" aria-hidden="true">rep counter</span></h1>
+      <p class="lede">Harry and I trained a micro:bit to recognise your exercise and count the reps.</p>
+    </div>
+    <div class="window" aria-hidden="true"></div>
+    <div class="deck">
+      <div class="pads" role="group" aria-label="Pick an exercise">
+        <button class="pad" type="button" data-move="rest">Rest</button>
+        <button class="pad" type="button" data-move="squat">Squats</button>
+        <button class="pad" type="button" data-move="lunge">Lunges</button>
+        <button class="pad" type="button" data-move="jack">Jumping jacks</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ INVESTIGATION ============ -->
+  <section class="room" id="investigation" data-view="side">
+    <div class="sheet">
+      <h2 style="--w:75.1">Investigation</h2>
+      <p>For our project Harry and I chose to create a rep counter. We aim to train an AI to count reps when it detects an exercise being done.</p>
+      <p>Our potential users are people who exercise in the gym and either don't like counting reps, or find it hard to count reps, or could not be bothered to count the reps.</p>
+      <p>An existing product that already exists is like every single fitness watch in recent years that counts based on movement but can't tell the difference between exercises, and you have to set it ahead.</p>
+      <p>For our research we discovered that the micro:bit accelerometer measures movement on three axes: x, y and z.</p>
+    </div>
+    <div class="window" aria-hidden="true"></div>
+  </section>
+
+  <section class="scene axes" data-view="axes" aria-label="The three axes">
+    <div class="window" aria-hidden="true"><b class="tag" data-tag="x">x</b><b class="tag" data-tag="y">y</b><b class="tag" data-tag="z">z</b></div>
+    <div class="deck">
+      <div class="rows" role="group" aria-label="Show an axis">
+        <button class="row" type="button" data-axis="x"><b>x</b><span>The x axis measures left and right movement.</span></button>
+        <button class="row" type="button" data-axis="y"><b>y</b><span>The y axis measures forward and backward movement.</span></button>
+        <button class="row" type="button" data-axis="z"><b>z</b><span>The z axis measures up and down movement, which is perpendicular to the board.</span></button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ PLAN AND DESIGN ============ -->
+  <section class="room" id="plan" data-view="side">
+    <div class="sheet">
+      <h2 style="--w:64.8">Plan and design</h2>
+      <ol class="steps">
+        <li>
+          <p>Our four reps are squats, resting, lunges and jumping jacks.</p>
+        </li>
+        <li>
+          <p>All our actions don't move in the same axes, so they can be easily told apart by the AI. For example, during squats the z-axis moves downwards first and then upwards. This is different from jumping jacks, where the z-axis moves upwards first and then downward. Lunges are different because they are the only exercise that moves the y-axis forward, making their movement pattern different from the rest.</p>
+        </li>
+      </ol>
+    </div>
+    <div class="window" aria-hidden="true"></div>
+  </section>
+
+  <section class="scene pattern" data-view="pattern" aria-label="How each exercise moves">
+    <p class="note">Behind the athlete is the last three seconds of movement. Every exercise leaves its own shape.</p>
+    <div class="window" aria-hidden="true"></div>
+    <div class="deck">
+      <canvas class="graph" role="img" aria-label="Live graph of movement on the x, y and z axes"></canvas>
+      <p class="say" aria-live="polite"></p>
+      <div class="pads" role="group" aria-label="Pick an exercise">
+        <button class="pad" type="button" data-move="rest">Rest</button>
+        <button class="pad" type="button" data-move="squat">Squats</button>
+        <button class="pad" type="button" data-move="lunge">Lunges</button>
+        <button class="pad" type="button" data-move="jack">Jumping jacks</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" data-view="pocket" aria-label="Plan and design, continued">
+    <div class="sheet">
+      <ol class="steps" start="3">
+        <li>
+          <p>During our AI training Harry and I trained the AI by doing the actions with the micro:bit in our breast pockets. This means the best position for the micro:bit is in a breast pocket or somewhere near the chest area.</p>
+        </li>
+        <li>
+          <p>When our AI detects an exercise it automatically counts it as a rep and displays the number of reps completed on the micro:bit screen. Once it reaches 8 reps the counter resets back to 0 and waits for another exercise.</p>
+        </li>
+      </ol>
+      <!-- PICTURE 1. Stays hidden until photos/plan.png exists. -->
+      <figure class="photo" hidden><img src="../photos/plan.png" alt="A picture from planning our project" loading="lazy"></figure>
+    </div>
+    <div class="window" aria-hidden="true"></div>
+  </section>
+
+
+  <!-- ============ CREATION ============ -->
+  <section class="room" id="creation" data-view="pocket">
+    <div class="sheet">
+      <h2 style="--w:115.3">Creation</h2>
+      <p>Our biggest milestone was when Harry and I both finished training our AI and it could accurately detect whenever we did one of the exercises it was trained on. This worked really well without many errors, so I think this was our biggest achievement in this project.</p>
+      <p>Harry's and my code worked perfectly on our first creation, so we only have one picture of our code. This is the final code and it is working.</p>
+      <!-- PICTURE 2, the code. Stays hidden until photos/code.png exists. -->
+      <figure class="photo" hidden><img src="../photos/code.png" alt="The final code for our rep counter" loading="lazy"></figure>
+      <p>We tested our system by placing one of the micro:bits in our breast pockets and doing the exercises that the AI was trained on, which were lunges, squats and jumping jacks.</p>
+      <p>The AI detected the exercises correctly and counted the reps. It also detected the resting position correctly and didn't count it as a rep.</p>
+    </div>
+    <div class="window" aria-hidden="true"></div>
+  </section>
+
+
+  <!-- ============ COUNT YOUR OWN ============ -->
+  <section class="room try" id="try" data-view="side">
+    <div class="sheet dark">
+      <h2 style="--w:102.1">Your turn</h2>
+      <p>Your phone has the same kind of sensor as the micro:bit. Pick an exercise, press start and put your phone in your breast pocket. Turn your sound on, because every rep plays the next note. Eight reps make a full scale.</p>
+      <form class="setup">
+        <fieldset class="pads">
+          <legend>Exercise</legend>
+          <label class="pad"><input type="radio" name="move" value="squat" checked>Squats</label>
+          <label class="pad"><input type="radio" name="move" value="lunge">Lunges</label>
+          <label class="pad"><input type="radio" name="move" value="jack">Jumping jacks</label>
+        </fieldset>
+        <div class="reps">
+          <span id="reps-label">Reps in a set</span>
+          <button type="button" data-step="-1" aria-label="Fewer reps">&minus;</button>
+          <output id="reps" aria-labelledby="reps-label">8</output>
+          <button type="button" data-step="1" aria-label="More reps">+</button>
+        </div>
+        <button class="go" type="submit">Start counting</button>
+        <p class="problem" role="alert" hidden></p>
+      </form>
+      <div class="onphone">
+        <img src="../img/qr.svg" width="132" height="132" alt="QR code for this page">
+        <p>This part needs a phone. Scan the code, or open zapdoas.com/rep-counter on it.</p>
+      </div>
+      <p class="small">This version only follows the up and down movement. It isn't the AI we trained.</p>
+    </div>
+    <div class="window" aria-hidden="true"></div>
+  </section>
+
+
+  <!-- ============ EVALUATION ============ -->
+  <section class="room" id="evaluation" data-view="side">
+    <div class="sheet">
+      <h2 style="--w:98.1">Evaluation</h2>
+      <p>I was very happy with our project as I feel like it worked out well for Harry and me. The coding and AI training went well and the AI was able to detect our movement and exercises without any problems. I'm pretty happy with how everything turned out, especially because it wasn't too difficult to get working.</p>
+      <p>If I was to redo the project I would improve how many exercises the AI can detect, or other variations of the exercises. I feel like it could easily handle more popular exercises. I would add like more controls so you could see what set you're on and how many left, as if you could plan a workout ahead. Once they reach their chosen amount, the counter would reset. Currently, it just resets after 8 reps for every exercise, so giving the user the option to choose would make it more useful.</p>
+      <!-- PICTURES 3 AND 4. Each stays hidden until its file exists. -->
+      <figure class="photo" hidden><img src="../photos/result-1.png" alt="A picture of our finished project" loading="lazy"></figure>
+      <figure class="photo" hidden><img src="../photos/result-2.png" alt="A screenshot of our finished project" loading="lazy"></figure>
+    </div>
+    <div class="window" aria-hidden="true"></div>
+  </section>
+
+  <section class="scene finale" data-view="finale">
+    <h2 class="again" style="--w:120.8">Go again</h2>
+    <div class="window" aria-hidden="true"></div>
+    <div class="deck">
+      <div class="pads" role="group" aria-label="Pick an exercise">
+        <button class="pad" type="button" data-move="rest">Rest</button>
+        <button class="pad" type="button" data-move="squat">Squats</button>
+        <button class="pad" type="button" data-move="lunge">Lunges</button>
+        <button class="pad" type="button" data-move="jack">Jumping jacks</button>
+      </div>
+      <p class="small">The athlete and the graph are an animation, not data we recorded. <a href="../">Go to the zapdoas.com front page</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- The full-screen counter that opens from "Your turn". -->
+<dialog class="counter" aria-label="Rep counter">
+  <p class="counter-top"><span class="c-move">Squats</span> <span class="c-set">Set 1</span></p>
+  <div class="c-lights" aria-hidden="true"></div>
+  <p class="c-say" aria-live="assertive">Put your phone in your breast pocket.</p>
+  <div class="c-buttons">
+    <button type="button" class="go c-next" hidden>Next set</button>
+    <button type="button" class="hold c-stop"><span>Hold to stop</span></button>
+  </div>
+</dialog>
+
+</body>
+</html>
