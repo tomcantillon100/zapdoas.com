@@ -1,65 +1,118 @@
-
 <!DOCTYPE html>
-<htmL>
+<html lang="en">
 <head>
-<style>
-  body {
-      background-color: steelblue;
-  }
-  .box {
-      background-color: white;
-      color: khaki;
-      padding: 20px;
-      margin-bottom: 10px;
-      border-radius: 10px;   }
-      .box {
-    color: black;
-}
-</style>
-<section class=box>
-  <h1> Microbit Rep counter</h1>
-</section>
-<section>
-<h1> investigation </h1>
-<section class=box>
-  <p> for our project harry and i chose to create a rep counter. we aim to train an ai to count reps when it deyects an exercise being done. </p>
-  <p> our potential users are people who exercise in the gym and either dont like couting reps or find it hard to count reps or could not be bothered to count the reps </p>
-  <p> an existing product that already exists is like every single fitness watch in recent years that count based on movement but can tell the difference between exercise and you have to set it ahead. </p>
-  <p> for our research we discorvered that the mirco bit accelrometor measuers movemt on three axes x,y,z </p>
-  <p> the x axis measures left and right movment </p>
-  <p> the y axis measures forward and backward movement </p>
-  <p> the z axis measures up and down movement which is perpendicular to the board </p>
-</section>
-<h1> plan and design </h1>
-</section>
-<section class=box>
-<p>  1.our four reps are squats resting lunges and jumping jacks.<p>
-  <p> 2. all our actions dont move in the same axes so they can be easily told apart by the ai. for example during squats the z-axis moves downwards first and then upwards. this is different from jumping jacks where the z-axis moves upwards first and then downward. lunges are different beacuase they are the only exercise that moves the y-axis  forward making their movement patteren different from the rest. <p>
-<p> 3.  during our ai training harry and i trained the ai by doing the actions with the mircobit in our breast pockets. this means the best position for the mircobit is in a breast pocket or somewhere near the chest area.</p>
-<p> 4. when our ai detects amd exercise it automatically counts it as a rep and displays the number of reps completed on the mircpbit screen. once it reaches 8 reps the counter resets back to 0 and waits for another exercise. </p>
-  </section>
-  <img src="C:\Users\tomca\Downloads\image.png" alt="altersnassssssstetext" width="auto" height="400">
-<h1>creation</h1>
-</section>
-<section class=box>
-<p> our biggest milestone was when harry and i both finished training training our ai and it could accurately detect whenever we did one of the exercise it was trained on. this worked really well without much errors so i think this was our biggest achievment in this project.</p>
-<p>harry and i code worked perfectly on our first creation so we only have one pictire of our code. this the final code and it is working.</p>
-<p> we tested our system by placing one of the mircobits in our breast pockets and doing the exercise that the ai was trained on which were lunges squat and jumping jacks. <p>
-<p> the ai detected the exercises correctly and counted the reps. it also detected the resting postion correctly and didnt count it as a rep. <p>
-</section>
-
-<img src="C:\Users\tomca\Downloads\image (1).png" alt="altercnatsetext" width="auto" height="400">
-
-<h1>
-evaluation  </h1>
-<section class=box>
-<p>i was very happy with our project as i feel like it worked out well for harry and I. the coding and Ai training went well and the aI was able to detect our movement and exercises without any problems. im pretty happy with how everything turned out especially because it wasnt too difficult to get working. </p>
-<p>if i was to redo the project i would improve how many exercises the ai can detect/other variasions of the exersices . i feel like it could easilt handle more popular exerises. i would add like more controls so you could see what set your on and how many left as if you could plan a workout ahead.  ive set it to reset ones.  Once they reach their chosen amount, the counter would reset. Currently, it just resets after 8 reps for every exercise, so giving the user the option to choose would make it more useful</p>
-</section>
-
-
-<img src="C:\Users\tomca\Downloads\image (2).png" alt="alternatsetsext" width="auto" height="400">
-
-<img src="C:\Users\tomca\Pictures\Screenshots\Screenshot 2026-12-06 225410.png" alt="alternatsetsext" width="auto" height="400">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zapdos | zapdoas.com</title>
+  <meta name="description" content="A thunderstorm about Zapdos. Strike the letters with lightning to charge its stats, then try to catch it at 0.4% a throw.">
+  <meta name="theme-color" content="#17142a">
+  <link rel="icon" href="img/icon-storm.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://zapdoas.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zapdoas.com/">
+  <meta property="og:title" content="Zapdos">
+  <meta property="og:description" content="Strike the letters with lightning to charge its stats.">
+  <meta property="og:image" content="https://zapdoas.com/img/share-storm.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/storm.css">
+  <script type="module" src="js/front.js"></script>
 </head>
+<body>
+
+<a class="project" href="rep-counter/"><img src="img/icon-reps.svg" width="30" height="30" alt=""><span>Our micro:bit rep counter</span></a>
+
+<main>
+
+  <!-- ============ THE STORM ============ -->
+  <section class="storm">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <h1><span>ZAP</span><span>DOS</span></h1>
+    <div class="view" aria-hidden="true"></div>
+    <div class="panel">
+      <div class="stats" role="group" aria-label="Strike a letter to charge a stat">
+        <button type="button" data-letter="0" data-value="90"><span>HP</span><b>0</b></button>
+        <button type="button" data-letter="1" data-value="90"><span>Attack</span><b>0</b></button>
+        <button type="button" data-letter="2" data-value="125"><span>Sp. Atk</span><b>0</b></button>
+        <button type="button" data-letter="3" data-value="85"><span>Defense</span><b>0</b></button>
+        <button type="button" data-letter="4" data-value="90"><span>Sp. Def</span><b>0</b></button>
+        <button type="button" data-letter="5" data-value="100"><span>Speed</span><b>0</b></button>
+      </div>
+      <div class="status">
+        <p aria-live="polite">Tap a letter to strike it with lightning.</p>
+        <button type="button" class="thunder" aria-pressed="false">Thunder off</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ THE NAME ============ -->
+  <section class="volt" id="name">
+    <h2 class="names" aria-label="Articuno, Zapdos, Moltres">
+      <span aria-hidden="true"><i style="--w:50">Artic</i><b style="--w:148">uno</b></span>
+      <span aria-hidden="true"><i style="--w:74">Zap</i><b style="--w:150">dos</b></span>
+      <span aria-hidden="true"><i style="--w:50">Mol</i><b style="--w:133">tres</b></span>
+    </h2>
+    <p>Uno, dos, tres. The three legendary birds are numbered in Spanish, and Zapdos is number two: zap, plus <span lang="es">dos</span>.</p>
+  </section>
+
+
+  <!-- ============ NUMBERS ============ -->
+  <section class="night" id="numbers">
+    <h2 style="--w:89.3">In numbers</h2>
+    <dl>
+      <div><dt>145</dt><dd>Its Pokédex number, between Articuno at 144 and Moltres at 146.</dd></div>
+      <div><dt>1.6 m</dt><dd>How tall it is. It weighs 52.6 kg.</dd></div>
+      <div><dt>0x</dt><dd>The damage it takes from Ground moves, because it's part Flying.</dd></div>
+      <div><dt>2x</dt><dd>The damage it takes from Rock and Ice moves, its two weak spots.</dd></div>
+    </dl>
+  </section>
+
+
+  <!-- ============ CATCH IT ============ -->
+  <section class="volt" id="catch">
+    <h2 style="--w:132.4">Catch it</h2>
+    <p>At full health, a plain Poké Ball has a 0.4% chance. Each square is one throw.</p>
+    <div class="game">
+      <canvas class="wall" role="img" aria-label="One square for every throw"></canvas>
+      <p class="result" aria-live="polite">No throws yet.</p>
+      <div class="throws">
+        <button type="button" data-throw="1">Throw 1</button>
+        <button type="button" data-throw="50">Throw 50</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ WHERE ============ -->
+  <section class="night" id="where">
+    <h2 style="--w:68.6">Where it hides</h2>
+    <dl class="places">
+      <div><dt>Power Plant</dt><dd>Red, Blue, Yellow, FireRed, LeafGreen, Let's Go Pikachu and Let's Go Eevee</dd></div>
+      <div><dt>Route 10</dt><dd>HeartGold and SoulSilver</dd></div>
+      <div><dt>Roaming Sinnoh</dt><dd>Platinum</dd></div>
+      <div><dt>Roaming Kalos</dt><dd>X and Y, then it settles in Sea Spirit's Den</dd></div>
+      <div><dt>Ultra Space Wilds</dt><dd>Ultra Sun and Ultra Moon</dd></div>
+    </dl>
+  </section>
+
+
+  <!-- ============ TWO MORE ============ -->
+  <section class="volt" id="others">
+    <h2 style="--w:58.2">The other Zapdos</h2>
+    <p>The Crown Tundra, an add-on for Sword and Shield, has a second kind called Galarian Zapdos. It's Fighting and Flying instead of Electric, and it puts its 125 into Attack instead of Sp. Atk.</p>
+    <h2 style="--w:85.5">Real zapdos</h2>
+    <p>There's a real animal with the name too. In 2020 two scientists named three Australian beetles after the birds: <i lang="la">Binburrum articuno</i>, <i lang="la">Binburrum zapdos</i> and <i lang="la">Binburrum moltres</i>.</p>
+  </section>
+
+</main>
+
+<footer>
+  <a class="project big" href="rep-counter/"><img src="img/icon-reps.svg" width="44" height="44" alt=""><span>See our micro:bit rep counter</span></a>
+  <p>This is a fan page, not an official one. Pokémon and Zapdos belong to Nintendo, Creatures and Game Freak.</p>
+  <p>Facts from <a href="https://pokemondb.net/pokedex/zapdos">Pokémon Database</a>, <a href="https://bulbapedia.bulbagarden.net/wiki/Legendary_birds">Bulbapedia</a> and <a href="https://www.enmu.edu/about/news-and-events/enmu-news/academic-news/3088-enmu-professor-s-beetle-discovery-named-after-three-legendary-bird-pokemon">Eastern New Mexico University</a>.</p>
+</footer>
+
+</body>
 </html>
