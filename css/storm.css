@@ -101,5 +101,6 @@ footer a { text-underline-offset: 3px; }
 .flat .storm h1 { position: static; width: auto; height: auto; clip-path: none; padding: 30px var(--pad); font: 900 39vw/.82 Anybody, sans-serif; font-variation-settings: "wght" 900, "wdth" 74; color: var(--volt); }
 .flat .storm h1 span { display: block; }
 .flat .view { display: none; }
+.flat .storm { min-height: 0; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }

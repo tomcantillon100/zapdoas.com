@@ -74,7 +74,7 @@ async function boot() {
     storm = new Storm(canvas, VALUES.map((v) => v / BEST), { calm });
   } catch (err) {
     console.warn('3D is not available here, showing plain letters.', err);
-    document.documentElement.classList.add('flat'); return;
+    document.documentElement.classList.add('flat'); status.textContent = 'Tap a stat to charge it.'; return;
   }
   let quality = 2, seen = true, last = 0, slow = 0, n = 0;
   const layout = () => {
